@@ -1,9 +1,25 @@
-from flask import Flask, send_file, request, jsonify
-from cachelib import FileSystemCache
+import os
+
+from flask import Flask, send_file, request, jsonify, session
+from flask_session import Session
+#from cachelib import FileSystemCache
 #import json
 from waitress import serve
 
 app = Flask(__name__)
+app.config["SECRET_KEY"] = "68822742e769d2d54591f9313acb075565305194c29831ec858ffed318d116e6" 
+#temp random key for development only, change for production. Can also use
+#os.environ.get("FLASK_SECRET_KEY", "dev-only-change-me")
+#In production, set FLASK_SECRET_KEY permanently in the environment and enable SESSION_COOKIE_SECURE=True; 
+# #changing the key invalidates existing sessions.
+app.config["SESSION_TYPE"] = "filesystem"
+app.config["SESSION_FILE_DIR"] = r"C:\Apps\DH\flask_sessions"
+
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SECURE"] = False #True #for production, set to True if using HTTPS
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+
+Session(app)
 
 @app.route("/")
 def home():
@@ -18,12 +34,12 @@ def designHelper():
 @app.route("/submit", methods=["POST"])
 def submit():
     form_data = request.form.to_dict(flat=False)
-    #print(json.dumps(form_data, indent=2))
 
-    #message = request.form.get("message", "").strip()
 
     if not form_data:
         return jsonify(error="Please fill out all fields."), 400
+
+    session["client_initial_request"] = form_data
 
     return jsonify(received=form_data)
 
