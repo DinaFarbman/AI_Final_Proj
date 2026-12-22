@@ -26,15 +26,33 @@
     <label for="Girls">Girls' wear</label><br/>
   </div>
   <br/>
-  <div>
+
+  <div> 
     <label for="size">Please enter the desired size of the outfit:</label><br/>
     <input type="text" id="size" name="size"><br/>
   </div>
   <br/>
-  <button type="submit">Submit</button>
+  <div>
+    <label for="munit">Please select the unit of measurement:</label><br/>
+    <input type="radio" id="cm" name="munit" value="cm">
+    <label for="cm">Centimeters</label><br/>
+    <input type="radio" id="in" name="munit" value="in">
+    <label for="in">Inches</label><br/>
+  </div>
+   <br/>
+  <div style="display:flex; gap:8px;">
+    <button type="submit">Submit</button>
+    <button type="submit" formaction="/clear-session" formmethod="post">Start new Design</button>
+  </div>
 </form>
 
+<div id="previous-request"></div>
 
-
+<!--form id="followup-form">
+  <label for="followup">What would you like to add?</label><br>
+  <textarea id="followup" name="followup" rows="4" required></textarea><br>
+  <button type="submit">Continue</button>
+</form-->
+<script src="/static/design_helper.js" defer></script>
 </body>
 </html>

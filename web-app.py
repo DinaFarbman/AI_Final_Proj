@@ -1,6 +1,6 @@
 import os
 
-from flask import Flask, send_file, request, jsonify, session
+from flask import Flask, send_file, request, jsonify, session, redirect, url_for
 from flask_session import Session
 #from cachelib import FileSystemCache
 #import json
@@ -26,16 +26,27 @@ def home():
     return "<h1>Hello from Windows 10</h1><p>Running lightweight on Waitress.</p>"
 
 @app.route("/dh")
-def designHelper():
-    return send_file('static/design_helper.html')
-#send_from_directory(app.static_folder, "homepage.html")
+def designHelperMainPage():
+    if not session:#new session
+        return send_file('static/design_helper.html')
+    return  getChatHistory()
+ 
+@app.route("/chathistory")
+def getChatHistory():
+    #refer to the old session data if needed
+    init_req = session.get("client_initial_request")
+    return jsonify(client_initial_request=init_req)
 
+@app.route("/clear-session", methods=["POST"])
+def clear_session():
+    session.clear()
+    return redirect(url_for("designHelperMainPage"))
+#send_from_directory(app.static_folder, "homepage.html")
 
 @app.route("/submit", methods=["POST"])
 def submit():
     form_data = request.form.to_dict(flat=False)
-
-
+ 
     if not form_data:
         return jsonify(error="Please fill out all fields."), 400
 

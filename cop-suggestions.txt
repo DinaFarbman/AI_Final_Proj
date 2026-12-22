@@ -47,3 +47,89 @@ def submit():
 Install the extension if needed with `python -m pip install Flask-Session`. `FileSystemCache` has an entry
  threshold and expiration; using the system temp directory also means the operating system may eventually 
  clean up its files.
+
+
+
+
+
+
+ I’ll check the current route and page structure so the suggestion matches your existing Flask endpoint and frontend.
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\ilia\\Dina_worksoaces\\AI_Final_Proj\\web-app.py"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\ilia\\Dina_worksoaces\\AI_Final_Proj\\static\\design_helper.html"
+}
+
+Read 
+Completed with input: {
+  "path": "C:\\Users\\ilia\\Dina_worksoaces\\AI_Final_Proj\\static\\design_helper.js"
+}
+
+A clean approach is to **always serve the HTML page from `/dh`** and expose the session data through a separate JSON endpoint. That avoids `/dh` returning HTML for a new session but JSON for an existing one.
+
+In `web-app.py`, make `/dh` serve the page and add an endpoint for the saved data:
+
+```python
+from flask import redirect, url_for  # add to your imports
+
+@app.route("/dh")
+def designHelper():
+    return send_file("static/design_helper.html")
+
+@app.route("/session-data")
+def get_session_data():
+    return jsonify(
+        client_initial_request=session.get("client_initial_request")
+    )
+```
+
+After `/submit` saves the initial form data, redirect the browser to the page:
+
+```python
+session["client_initial_request"] = form_data
+return redirect(url_for("designHelper"))
+```
+
+In `design_helper.html`, add containers for displaying the saved request and collecting the next input:
+
+```html
+<div id="previous-request"></div>
+
+<form id="followup-form">
+  <label for="followup">What would you like to add?</label><br>
+  <textarea id="followup" name="followup" rows="4" required></textarea><br>
+  <button type="submit">Continue</button>
+</form>
+
+<script src="/static/design_helper.js" defer></script>
+```
+
+Then `design_helper.js` can fetch and display the saved values. Use `textContent` to display them safely:
+
+```javascript
+document.addEventListener("DOMContentLoaded", async () => {
+  const response = await fetch("/session-data");
+  if (!response.ok) throw new Error("Could not load session data");
+
+  const data = await response.json();
+  const container = document.getElementById("previous-request");
+  const request = data.client_initial_request;
+
+  if (request) {
+    for (const [field, values] of Object.entries(request)) {
+      const row = document.createElement("p");
+      row.textContent = `${field}: ${values.join(", ")}`;
+      container.appendChild(row);
+    }
+  }
+});
+```
+
+That adds the textbox to the page. If you also want to **save its answer** in the session, give that form its own POST endpoint rather than reusing `/submit`, so it doesn’t overwrite the initial request.
+
+One important security note: your current Flask secret key is hardcoded in `web-app.py`. Move it to an environment variable and replace the current value before deployment.
