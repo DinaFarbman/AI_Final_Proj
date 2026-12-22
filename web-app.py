@@ -27,9 +27,8 @@ def home():
 
 @app.route("/dh")
 def designHelperMainPage():
-    if not session:#new session
-        return send_file('static/design_helper.html')
-    return  getChatHistory()
+    # Always render the form; JavaScript restores and locks submitted values.
+    return send_file('static/design_helper.html')
  
 @app.route("/chathistory")
 def getChatHistory():
@@ -52,7 +51,7 @@ def submit():
 
     session["client_initial_request"] = form_data
 
-    return jsonify(received=form_data)
+    return redirect(url_for("designHelperMainPage"))
 
 if __name__ == "__main__":
     # For deployment, use: 
