@@ -52,9 +52,12 @@
 <br/>
 <script src="/static/design_helper.js" defer></script>
 <form id="followup-form" action="/followup" method="post" hidden>
-  <label for="followup">What would you like to add?</label><br/>
-  <textarea id="followup" name="followup"  rows="6" cols="60"></textarea><br/>
-  <button type="submit">Continue</button>
+  <label for="followup">What would you like to add/modify in this design?</label><br/>
+  <textarea id="followup" name="followup"  rows="6" cols="60"></textarea><br/> 
+  <div style="display:flex; gap:8px;">
+    <button type="submit">Continue</button>
+    <button type="submit" formaction="/approve_sketch" formmethod="post">This design suits me! Generate a sewing pattern</button>
+  </div>
 </form>
 <!--p id="followup-prompt"> Test just p :Would you like to add more details or request another design?</p>
 <p><p>Test nested p :  </p> Would you like to add more details or request another design?</p-->

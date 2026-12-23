@@ -55,6 +55,28 @@ def submit():
     test_response = {"response": "Your idea is ugly", "imagelink": r"C:\Apps\DH\tst.png"}
     session["test_responses"] = [test_response]
     return redirect(url_for("designHelperMainPage"))
+@app.route("/followup", methods=["POST"])
+def followup():
+    form_data = request.form.to_dict(flat=False)
+    folloUpForm = form_data.get("followup")
+    if not folloUpForm or not folloUpForm[0].strip():
+        return redirect(url_for("designHelperMainPage"))#TODO better way?
+    # Process the follow-up data as needed
+    #additional_requirements = session.get("additional_requirements", [])
+    additional_requirement = form_data.get("followup", "")
+   # session["additional_requirements"] = additional_requirements
+    test_response = {"additional_requirement": additional_requirement, 
+                     "response": "Much better version", "imagelink": r"C:\Apps\DH\tst.pdf"}
+    session["test_responses"].append(test_response)
+    return redirect(url_for("designHelperMainPage"))
+
+@app.route("/approve_sketch", methods=["POST"])
+def approve_sketch():
+    # Process the approval data as needed
+    test_response = {"response": "Presenting a sewing pattern as pdf", "filelink": r"C:\Apps\DH\tst.pdf"}
+    session["test_responses"].append(test_response)
+    return redirect(url_for("designHelperMainPage"))
+
 
 if __name__ == "__main__":
     # For deployment, use: 

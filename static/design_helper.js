@@ -33,6 +33,11 @@ document.addEventListener("DOMContentLoaded", async () => {
       const responseContainer = document.getElementById("server-responses");
       responseContainer.textContent = "Suggested design:";
       for (const response of server_responses) {
+        if (response.additional_requirement) {
+          const requirementText = document.createElement("p");
+          requirementText.textContent = `Additional requirement: ${response.additional_requirement}`;
+          responseContainer.appendChild(requirementText);
+        }
         const responseText = document.createElement("p");        
         responseText.textContent = response.response;
         img = document.createElement("img");
