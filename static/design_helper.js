@@ -26,12 +26,23 @@ document.addEventListener("DOMContentLoaded", async () => {
     for (const control of form.elements) {
       if (control !== clearButton) control.disabled = true;
     }
+     document.getElementById("followup-form").hidden = false;
 
-    container.textContent = "Submitted request:";
-    for (const [field, values] of Object.entries(request)) {
-      const row = document.createElement("p");
-      row.textContent = `${field}: ${values.join(", ")}`;
-      container.appendChild(row);
+    server_responses = data.test_responses;
+    if (server_responses.length > 0) {
+      const responseContainer = document.getElementById("server-responses");
+      responseContainer.textContent = "Suggested design:";
+      for (const response of server_responses) {
+        const responseText = document.createElement("p");        
+        responseText.textContent = response.response;
+        img = document.createElement("img");
+        img.src = response.imagelink;
+        img.alt = "Design suggestion";
+        img.style.maxWidth = "300px";
+        responseContainer.appendChild(responseText);
+        responseContainer.appendChild(img);
+      }
     }
+    
   }
 });

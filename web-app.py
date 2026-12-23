@@ -34,7 +34,8 @@ def designHelperMainPage():
 def getChatHistory():
     #refer to the old session data if needed
     init_req = session.get("client_initial_request")
-    return jsonify(client_initial_request=init_req)
+    test_responses = session.get("test_responses", [])
+    return jsonify(client_initial_request=init_req, test_responses=test_responses)
 
 @app.route("/clear-session", methods=["POST"])
 def clear_session():
@@ -51,6 +52,8 @@ def submit():
 
     session["client_initial_request"] = form_data
 
+    test_response = {"response": "Your idea is ugly", "imagelink": r"C:\Apps\DH\tst.png"}
+    session["test_responses"] = [test_response]
     return redirect(url_for("designHelperMainPage"))
 
 if __name__ == "__main__":

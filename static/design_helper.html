@@ -47,12 +47,16 @@
 </form>
 
 <div id="previous-request"></div>
-
-<!--form id="followup-form">
-  <label for="followup">What would you like to add?</label><br>
-  <textarea id="followup" name="followup" rows="4" required></textarea><br>
-  <button type="submit">Continue</button>
-</form-->
+<br/>
+<div id="server-responses"></div>
+<br/>
 <script src="/static/design_helper.js" defer></script>
+<form id="followup-form" action="/followup" method="post" hidden>
+  <label for="followup">What would you like to add?</label><br/>
+  <textarea id="followup" name="followup"  rows="6" cols="60"></textarea><br/>
+  <button type="submit">Continue</button>
+</form>
+<!--p id="followup-prompt"> Test just p :Would you like to add more details or request another design?</p>
+<p><p>Test nested p :  </p> Would you like to add more details or request another design?</p-->
 </body>
 </html>
