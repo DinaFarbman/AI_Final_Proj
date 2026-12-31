@@ -1,33 +1,12 @@
 from dataclasses import dataclass, field
 from typing import Any, Protocol
 
-from google import genai
-from dotenv import load_dotenv
 #from transformers import pipeline
 #TODO for later: add pip install transformers torch 
 
 class TextGenerator(Protocol):
     def generate(self, prompt: str) -> str: ...
 
-
-@dataclass
-class GeminiAdapter:
-    model: str = "gemini-3.5-flash-lite"
-    
-    _client: genai.Client = field(init=False, repr=False)
-
-    def __post_init__(self) -> None:
-        # Reads GEMINI_API_KEY (or GOOGLE_API_KEY) from the environment.
-        load_dotenv()
-        self._client = genai.Client()
-
-    def generate(self, prompt: str) -> str:   
-           
-        response = self._client.interactions.create(
-            model=self.model,
-            input=prompt,
-        )
-        return response.output_text or ""
 
 
 @dataclass
